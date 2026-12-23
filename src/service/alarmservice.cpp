@@ -347,7 +347,7 @@ void AlarmService::repeatTimer(const std::string& key)
     stop(key);
     // Only the application writes the store; the bus starts it if need be.
     if (m_bus) {
-        dbus::Proxy clock(m_bus, "org.dot.Clock", "/Clock", "org.dot.Clock");
+        dbus::Proxy clock(m_bus, "org.orbital.Clock", "/Clock", "org.orbital.Clock");
         clock.send("RepeatTimer", id);
     }
 }
@@ -356,7 +356,7 @@ void AlarmService::openClock()
 {
     if (!m_bus)
         return;
-    dbus::Proxy clock(m_bus, "org.dot.Clock", "/Clock", "org.dot.Clock");
+    dbus::Proxy clock(m_bus, "org.orbital.Clock", "/Clock", "org.orbital.Clock");
     clock.send("open", std::vector<std::string>(), std::string());
 }
 

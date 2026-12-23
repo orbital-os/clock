@@ -71,8 +71,8 @@ target_link_libraries(${PROJECT_NAME} PRIVATE clock-ui)
 install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 # The alarm service calls the application (RepeatTimer, open) and starts it if need be.
-configure_file(org.dot.Clock.service.in ${CMAKE_CURRENT_BINARY_DIR}/org.dot.Clock.service @ONLY)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.dot.Clock.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
+configure_file(org.orbital.Clock.service.in ${CMAKE_CURRENT_BINARY_DIR}/org.orbital.Clock.service @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.orbital.Clock.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 
 dot_add_translations(dot-clock SOURCES src
     DESKTOP_FILES dot-clock.desktop src/service/dot-clock-alarms.desktop)

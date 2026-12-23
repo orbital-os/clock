@@ -37,8 +37,8 @@ void App::publishInstance(orbital::base::dbus::Connection* bus)
     // The dock's view of a running application: it stays in the dock with
     // its window closed, and the dock's Quit (and Command+Q) ends it here
     // rather than closing its window.
-    m_instance = std::make_unique<orbital::base::dbus::Object>(bus, "/org/dot/Application",
-                                                                "org.dot.Application");
+    m_instance = std::make_unique<orbital::base::dbus::Object>(bus, "/org/orbital/Application",
+                                                                "org.orbital.Application");
     m_instance->addProperty("AppId", [] { return std::string("dot-clock"); });
     m_instance->addProperty("ShowsInDock", [] { return true; });
     m_instance->addMethod(
@@ -49,7 +49,7 @@ void App::publishInstance(orbital::base::dbus::Connection* bus)
         orbital::base::dbus::ArgumentNames{{"paths", "activationToken"}, {}});
     m_instance->addMethod("Quit", [this] { quitRequested.emit(); });
     m_instance->publish();
-    bus->requestName("org.dot.Application.dot_clock");
+    bus->requestName("org.orbital.Application.dot_clock");
 }
 
 } // namespace clockapp

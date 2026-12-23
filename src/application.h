@@ -21,7 +21,7 @@ namespace clockapp {
 class App
 {
 public:
-    static constexpr const char* kService = "org.dot.Clock";
+    static constexpr const char* kService = "org.orbital.Clock";
     static constexpr const char* kPath = "/Clock";
 
     App();

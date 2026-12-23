@@ -23,7 +23,7 @@ int main(int argc, char** argv)
     orbital::i18n::setDomain("dot-clock");
     orbital::base::EventLoop loop;
     dbus::Connection* bus = dbus::Connection::session(&loop);
-    if (!bus || !bus->requestName("org.dot.ClockAlarms"))
+    if (!bus || !bus->requestName("org.orbital.ClockAlarms"))
         return 0;
 
     orbital::base::SessionLanguage language(bus);

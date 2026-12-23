@@ -19,7 +19,7 @@ namespace dbus = orbital::base::dbus;
 
 namespace clockapp {
 
-static const char* const ServiceName = "org.dot.ClockAlarms";
+static const char* const ServiceName = "org.orbital.ClockAlarms";
 
 std::string clockstore::defaultPath()
 {
