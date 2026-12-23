@@ -13,24 +13,24 @@ namespace clockapp::world {
 struct SkyPalette
 {
     // The face's dial, top to bottom.
-    dot::ui::Color dialTop;
-    dot::ui::Color dialBottom;
-    dot::ui::Color rim;
-    dot::ui::Color ticks;
-    dot::ui::Color numerals;
-    dot::ui::Color hands;
-    dot::ui::Color handShadow;
+    orbital::ui::Color dialTop;
+    orbital::ui::Color dialBottom;
+    orbital::ui::Color rim;
+    orbital::ui::Color ticks;
+    orbital::ui::Color numerals;
+    orbital::ui::Color hands;
+    orbital::ui::Color handShadow;
     // Over the card's top, fading into the card.
-    dot::ui::Color glow;
+    orbital::ui::Color glow;
     // Stars over the dial, 0 by day.
     double stars = 0;
 
     static SkyPalette of(const Sky& sky);
 };
 
-dot::ui::Color mix(dot::ui::Color a, dot::ui::Color b, double t);
+orbital::ui::Color mix(orbital::ui::Color a, orbital::ui::Color b, double t);
 
 // The second hand, the same in every sky.
-inline constexpr dot::ui::Color kSecondHand = dot::ui::Color::rgb(0xFF7A1A);
+inline constexpr orbital::ui::Color kSecondHand = orbital::ui::Color::rgb(0xFF7A1A);
 
 } // namespace clockapp::world

@@ -12,7 +12,7 @@
 #include <string_view>
 #include <vector>
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 }
 
@@ -77,7 +77,7 @@ std::optional<ClockData> parse(std::string_view text);
 const std::vector<std::string>& soundNames();
 
 // Asks the session bus to start the alarm service unless it runs.
-void ensureAlarmService(dot::base::dbus::Connection* bus);
+void ensureAlarmService(orbital::base::dbus::Connection* bus);
 
 } // namespace clockstore
 
@@ -118,14 +118,14 @@ public:
     std::string setTimer(RunningTimer timer);
     void removeTimer(const std::string& id);
 
-    dot::base::Signal<> changed;
+    orbital::base::Signal<> changed;
 
 private:
     void save();
 
     std::string m_path;
     ClockData m_data;
-    dot::base::FileWatch m_watch;
+    orbital::base::FileWatch m_watch;
 };
 
 } // namespace clockapp

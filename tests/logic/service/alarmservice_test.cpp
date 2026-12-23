@@ -16,8 +16,8 @@
 
 using namespace clockapp;
 namespace fs = std::filesystem;
-namespace base = dot::base;
-namespace dbus = dot::base::dbus;
+namespace base = orbital::base;
+namespace dbus = orbital::base::dbus;
 
 namespace {
 

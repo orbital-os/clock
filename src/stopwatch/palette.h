@@ -9,6 +9,6 @@
 namespace clockapp::palette {
 
 // The seconds hand, a running timer's ring, Pause.
-inline constexpr dot::ui::Color orange = dot::ui::Color::rgb(0xff9f0a);
+inline constexpr orbital::ui::Color orange = orbital::ui::Color::rgb(0xff9f0a);
 
 } // namespace clockapp::palette

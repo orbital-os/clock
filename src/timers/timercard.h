@@ -10,7 +10,7 @@
 #include <functional>
 #include <string>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
@@ -22,7 +22,7 @@ class TimerRing;
 
 // One running, paused or finished timer: its ring with the time left and
 // its label inside, when it ends under that, and two buttons below.
-class TimerCard : public dot::ui::View
+class TimerCard : public orbital::ui::View
 {
 public:
     static constexpr double Width = 220;
@@ -32,7 +32,7 @@ public:
     static constexpr double RingDiameter = Width - 2 * Inset;
     static constexpr double Height = Inset + RingDiameter + 12 + ButtonDiameter + Inset;
 
-    TimerCard(dot::ui::Window* window, std::string id);
+    TimerCard(orbital::ui::Window* window, std::string id);
     ~TimerCard() override;
 
     const std::string& id() const { return m_id; }
@@ -43,8 +43,8 @@ public:
     TimerRing* ring() const { return m_ring; }
     DigitDisplay* remaining() const { return m_remaining; }
 
-    dot::ui::SizeF sizeHint() const override { return {Width, Height}; }
-    dot::ui::RectF visualRect() const override { return localRect().adjusted(-30, -30, 30, 30); }
+    orbital::ui::SizeF sizeHint() const override { return {Width, Height}; }
+    orbital::ui::RectF visualRect() const override { return localRect().adjusted(-30, -30, 30, 30); }
 
     std::function<void()> onPauseResume;
     std::function<void()> onCancel;
@@ -52,7 +52,7 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     std::string m_id;
@@ -60,10 +60,10 @@ private:
     bool m_paused = false;
     int64_t m_endsAtMs = -1;
     TimerRing* m_ring = nullptr;
-    dot::ui::Label* m_title = nullptr;
+    orbital::ui::Label* m_title = nullptr;
     DigitDisplay* m_remaining = nullptr;
-    dot::ui::Label* m_done = nullptr;
-    dot::ui::Label* m_ends = nullptr;
+    orbital::ui::Label* m_done = nullptr;
+    orbital::ui::Label* m_ends = nullptr;
     RoundButton* m_cancel = nullptr;
     RoundButton* m_pause = nullptr;
 };

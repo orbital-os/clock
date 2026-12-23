@@ -15,7 +15,7 @@
 #include <gtest/gtest.h>
 
 using namespace clockapp;
-using namespace dot::ui;
+using namespace orbital::ui;
 
 static constexpr int64_t Millisecond = 1000000;
 

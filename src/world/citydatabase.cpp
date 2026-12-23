@@ -19,7 +19,7 @@
 #include "base/file.h"
 #include "base/locale.h"
 
-using namespace dot;
+using namespace orbital;
 
 namespace clockapp::world {
 

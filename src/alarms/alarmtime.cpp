@@ -9,9 +9,9 @@
 #include <algorithm>
 #include <ctime>
 
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trn;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trn;
 
 namespace clockapp::alarmtime {
 
@@ -126,7 +126,7 @@ std::string repeatSummary(uint8_t repeat)
     if (repeat == Weekends)
         return tr("Weekends");
 
-    const dot::base::Locale& locale = dot::base::Locale::system();
+    const orbital::base::Locale& locale = orbital::base::Locale::system();
     const int first = locale.firstDayOfWeek();
     std::string text;
     for (int i = 0; i < 7; ++i) {
@@ -136,7 +136,7 @@ std::string repeatSummary(uint8_t repeat)
             continue;
         if (!text.empty())
             text += ' ';
-        text += locale.standaloneDayName(day, dot::base::Locale::FormatType::Short);
+        text += locale.standaloneDayName(day, orbital::base::Locale::FormatType::Short);
     }
     return text;
 }

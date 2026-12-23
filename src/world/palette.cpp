@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-using dot::ui::Color;
+using orbital::ui::Color;
 
 namespace clockapp::world {
 

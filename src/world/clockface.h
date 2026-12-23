@@ -11,7 +11,7 @@
 #include "world/palette.h"
 #include "world/sky.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
@@ -21,7 +21,7 @@ namespace clockapp::world {
 // night, twelve numerals, minute ticks, tapered hour and minute hands over a
 // soft shadow, and an orange second hand with a counterweight that steps
 // each second with a slight settle.
-class ClockFace : public dot::ui::View
+class ClockFace : public orbital::ui::View
 {
 public:
     ClockFace();
@@ -30,21 +30,21 @@ public:
     void setSky(const Sky& sky, uint32_t seed);
     // The wall clock there; the second hand stands at `secondStep` of the
     // way from the previous second to this one (1 at rest).
-    void setTime(const dot::base::ClockTime& time, double secondStep);
+    void setTime(const orbital::base::ClockTime& time, double secondStep);
     const SkyPalette& palette() const { return m_palette; }
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     void updatePalette();
 
-    std::array<dot::ui::Label*, 12> m_numerals{};
+    std::array<orbital::ui::Label*, 12> m_numerals{};
     Sky m_sky;
     uint32_t m_seed = 0;
     SkyPalette m_palette;
-    dot::base::ClockTime m_time;
+    orbital::base::ClockTime m_time;
     double m_secondStep = 1;
 };
 

@@ -3,8 +3,8 @@
 
 #include "style.h"
 
-using dot::ui::Color;
-using dot::ui::Theme;
+using orbital::ui::Color;
+using orbital::ui::Theme;
 
 namespace clockapp::style {
 
@@ -45,12 +45,12 @@ Color accent()
 
 Color green()
 {
-    return dot::ui::accent::green;
+    return orbital::ui::accent::green;
 }
 
 Color red()
 {
-    return dot::ui::accent::red;
+    return orbital::ui::accent::red;
 }
 
 } // namespace clockapp::style

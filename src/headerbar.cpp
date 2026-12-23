@@ -21,7 +21,7 @@
 #include <cmath>
 #include <memory>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace clockapp {
 

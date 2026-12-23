@@ -7,7 +7,7 @@
 
 namespace clockapp {
 
-Glide::Glide(dot::ui::Window* window, double settleMs, double value)
+Glide::Glide(orbital::ui::Window* window, double settleMs, double value)
     : FrameClient(window)
     , m_settleMs(settleMs)
     , m_value(value)

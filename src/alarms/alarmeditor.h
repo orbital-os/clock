@@ -10,7 +10,7 @@
 #include <memory>
 #include <string>
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
 class RowComboBox;
@@ -33,7 +33,7 @@ class AlarmEditor
 public:
     using Clock = std::function<int64_t()>;
 
-    AlarmEditor(dot::ui::Window* parent, ClockStore& store, Alarm alarm, Clock now);
+    AlarmEditor(orbital::ui::Window* parent, ClockStore& store, Alarm alarm, Clock now);
     ~AlarmEditor();
 
     AlarmEditor(const AlarmEditor&) = delete;
@@ -41,7 +41,7 @@ public:
 
     void show();
     void close();
-    dot::ui::Window* window() const;
+    orbital::ui::Window* window() const;
 
     // The alarm saved, by its id.
     std::function<void(const std::string& id)> onSaved;
@@ -57,14 +57,14 @@ private:
     ClockStore& m_store;
     Alarm m_alarm;
     Clock m_now;
-    std::unique_ptr<dot::ui::Window> m_window;
+    std::unique_ptr<orbital::ui::Window> m_window;
     std::unique_ptr<TonePlayer> m_preview;
     TimePicker* m_picker = nullptr;
-    dot::ui::Label* m_countdown = nullptr;
+    orbital::ui::Label* m_countdown = nullptr;
     DayChips* m_days = nullptr;
-    dot::ui::TextField* m_label = nullptr;
-    dot::ui::RowComboBox* m_sound = nullptr;
-    dot::ui::Switch* m_snooze = nullptr;
+    orbital::ui::TextField* m_label = nullptr;
+    orbital::ui::RowComboBox* m_sound = nullptr;
+    orbital::ui::Switch* m_snooze = nullptr;
 };
 
 } // namespace clockapp

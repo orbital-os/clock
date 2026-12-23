@@ -14,7 +14,7 @@
 #include "world/citydatabase.h"
 #include "world/worldclockpage.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 using namespace clockapp::world;
 
 using List = std::vector<std::string>;
@@ -51,7 +51,7 @@ static bool settle(PageFixture& fixture, WorldClockPage* page)
 
 static List savedCities(PageFixture& fixture)
 {
-    dot::base::Settings settings(fixture.scratch.file("clock.conf"));
+    orbital::base::Settings settings(fixture.scratch.file("clock.conf"));
     return settings.stringListValue("WorldClock/Cities", {"(none)"});
 }
 

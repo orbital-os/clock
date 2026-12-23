@@ -29,8 +29,8 @@
 #include <vector>
 
 using namespace clockapp;
-using namespace dot;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::ui;
 using namespace std::chrono_literals;
 
 // Every catalog in po/, and English for the source text.

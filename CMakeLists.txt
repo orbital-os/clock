@@ -11,7 +11,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 include(GNUInstallDirs)
 include(CTest)
 
-find_package(DotToolkit REQUIRED)
+find_package(OrbitalToolkit REQUIRED)
 find_package(Threads REQUIRED)
 
 # The glyphs, built in: icons/*.svg and every module's icons/<module>/*.svg,
@@ -35,7 +35,7 @@ add_library(clock-page STATIC
     ${CLOCK_EMBEDDED}
 )
 target_include_directories(clock-page PUBLIC src)
-target_link_libraries(clock-page PUBLIC Dot::Toolkit Threads::Threads)
+target_link_libraries(clock-page PUBLIC Orbital::Toolkit Threads::Threads)
 
 # The modules, each a static library of its own when its directory has a
 # CMakeLists.txt: clock-world, clock-store, clock-alarms, clock-service,

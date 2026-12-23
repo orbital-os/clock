@@ -20,10 +20,10 @@
 #include <cmath>
 #include <ctime>
 
-using namespace dot::ui;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trc;
+using namespace orbital::ui;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
 
 namespace clockapp {
 
@@ -39,10 +39,10 @@ static std::string timeOfDay(int64_t ms)
     const time_t seconds = time_t(ms / 1000);
     tm local{};
     localtime_r(&seconds, &local);
-    dot::base::ClockTime time;
+    orbital::base::ClockTime time;
     time.hour = local.tm_hour;
     time.minute = local.tm_min;
-    return dot::base::Locale::system().toString(time, dot::base::Locale::FormatType::Short);
+    return orbital::base::Locale::system().toString(time, orbital::base::Locale::FormatType::Short);
 }
 
 TimerCard::TimerCard(Window* window, std::string id)

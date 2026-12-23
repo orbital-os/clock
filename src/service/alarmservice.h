@@ -35,7 +35,7 @@ public:
     static constexpr int64_t AlarmToneMs = 10 * 60 * 1000;
     static constexpr int64_t TimerToneMs = 2 * 60 * 1000;
 
-    AlarmService(ClockStore& store, dot::base::dbus::Connection* bus, TonePlayer& player, Clock clock = {});
+    AlarmService(ClockStore& store, orbital::base::dbus::Connection* bus, TonePlayer& player, Clock clock = {});
     ~AlarmService();
 
     AlarmService(const AlarmService&) = delete;
@@ -89,11 +89,11 @@ private:
     void openClock();
 
     ClockStore& m_store;
-    dot::base::dbus::Connection* m_bus;
+    orbital::base::dbus::Connection* m_bus;
     TonePlayer& m_player;
     Clock m_clock;
-    dot::base::dbus::Proxy m_notifications;
-    dot::base::Timer m_timer;
+    orbital::base::dbus::Proxy m_notifications;
+    orbital::base::Timer m_timer;
     int64_t m_checkedMs = 0;
     // Rings already rung, "<key>@<time>", kept a day against a clock set back.
     std::map<std::string, int64_t> m_rung;
@@ -102,13 +102,13 @@ private:
     std::string m_toneKey;
     struct Pending
     {
-        dot::base::dbus::PendingCall call;
+        orbital::base::dbus::PendingCall call;
         std::shared_ptr<bool> done;
     };
     std::vector<Pending> m_pending;
-    dot::base::dbus::Match m_actionInvoked;
-    dot::base::dbus::Match m_closed;
-    dot::base::Subscription m_changed;
+    orbital::base::dbus::Match m_actionInvoked;
+    orbital::base::dbus::Match m_closed;
+    orbital::base::Subscription m_changed;
 };
 
 } // namespace clockapp

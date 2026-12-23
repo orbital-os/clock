@@ -5,7 +5,7 @@
 
 #include "ui/theme.h"
 
-using dot::ui::Theme;
+using orbital::ui::Theme;
 
 namespace clockapp {
 
@@ -26,7 +26,7 @@ static void applyDark()
     Theme::setCurrent(theme);
 }
 
-dot::base::Subscription pinDarkAppearance()
+orbital::base::Subscription pinDarkAppearance()
 {
     applyDark();
     return Theme::changed().connect([] { applyDark(); });

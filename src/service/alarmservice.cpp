@@ -11,11 +11,11 @@
 #include <algorithm>
 #include <chrono>
 
-namespace dbus = dot::base::dbus;
-using dot::i18n::format;
-using dot::i18n::tr;
-using dot::i18n::trc;
-using dot::i18n::trn;
+namespace dbus = orbital::base::dbus;
+using orbital::i18n::format;
+using orbital::i18n::tr;
+using orbital::i18n::trc;
+using orbital::i18n::trn;
 
 namespace clockapp {
 
@@ -239,8 +239,8 @@ void AlarmService::notify(Ring& ring)
     std::vector<std::string> actions{"default", ""};
     if (ring.kind == Ring::Kind::Alarm) {
         summary = ring.label.empty() ? tr("Alarm") : ring.label;
-        body = dot::base::Locale::system().toString(dot::base::ClockTime{ring.hour, ring.minute},
-                                                         dot::base::Locale::FormatType::Short);
+        body = orbital::base::Locale::system().toString(orbital::base::ClockTime{ring.hour, ring.minute},
+                                                         orbital::base::Locale::FormatType::Short);
         if (ring.snooze) {
             actions.push_back("snooze");
             actions.push_back(tr("Snooze"));

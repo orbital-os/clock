@@ -13,11 +13,11 @@ using namespace std::chrono_literals;
 
 namespace clockapp {
 
-PageContext::PageContext(dot::ui::Window& window, Paths paths, dot::base::dbus::Connection* bus)
+PageContext::PageContext(orbital::ui::Window& window, Paths paths, orbital::base::dbus::Connection* bus)
     : m_window(window)
     , m_paths(std::move(paths))
     , m_bus(bus)
-    , m_settings(std::make_unique<dot::base::Settings>(m_paths.config))
+    , m_settings(std::make_unique<orbital::base::Settings>(m_paths.config))
     , m_clock([] { return std::chrono::system_clock::now(); })
 {
     m_tickTimer.setSingleShot(true);
@@ -37,7 +37,7 @@ PageContext::~PageContext()
 
 PageContext::Paths PageContext::defaultPaths()
 {
-    namespace paths = dot::base::paths;
+    namespace paths = orbital::base::paths;
     return {
         .config = paths::dotConfig("clock"),
         .data = paths::dataHome() + "/dot/clock",

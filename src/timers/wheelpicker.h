@@ -14,12 +14,12 @@ namespace clockapp {
 class DurationPicker : public WheelPicker
 {
 public:
-    explicit DurationPicker(dot::ui::Window* window);
+    explicit DurationPicker(orbital::ui::Window* window);
 
     int64_t durationMs() const;
     void setDurationMs(int64_t ms, bool animate = false);
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
 };
 
 } // namespace clockapp

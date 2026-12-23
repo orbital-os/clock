@@ -14,19 +14,19 @@
 #include <string>
 #include <vector>
 
-namespace dbus = dot::base::dbus;
+namespace dbus = orbital::base::dbus;
 
 // dot-clock-alarms [data folder]: the folder is for tests and trial runs.
 int main(int argc, char** argv)
 {
-    dot::base::Locale::setProcessLocale();
-    dot::i18n::setDomain("dot-clock");
-    dot::base::EventLoop loop;
+    orbital::base::Locale::setProcessLocale();
+    orbital::i18n::setDomain("dot-clock");
+    orbital::base::EventLoop loop;
     dbus::Connection* bus = dbus::Connection::session(&loop);
     if (!bus || !bus->requestName("org.dot.ClockAlarms"))
         return 0;
 
-    dot::base::SessionLanguage language(bus);
+    orbital::base::SessionLanguage language(bus);
     clockapp::ClockStore store(argc > 1 ? clockapp::clockstore::pathIn(argv[1]) : clockapp::clockstore::defaultPath());
     store.watch();
     clockapp::TonePlayer player;

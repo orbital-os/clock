@@ -10,7 +10,7 @@
 #include <cmath>
 #include <numbers>
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
 namespace clockapp::tones {
 

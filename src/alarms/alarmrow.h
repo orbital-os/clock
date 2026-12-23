@@ -11,7 +11,7 @@
 #include <memory>
 #include <string>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 class Switch;
 class Window;
@@ -24,12 +24,12 @@ class Spring;
 // One alarm on the page: a card with its time large, its label and repeat
 // under it, and its switch. Switched off, the text dims; switched on, the
 // line under the time says for a moment how long until it rings.
-class AlarmRow : public dot::ui::View
+class AlarmRow : public orbital::ui::View
 {
 public:
     static constexpr double Height = 92;
 
-    AlarmRow(dot::ui::Window* window, std::string id);
+    AlarmRow(orbital::ui::Window* window, std::string id);
     ~AlarmRow() override;
 
     const std::string& id() const { return m_id; }
@@ -47,7 +47,7 @@ public:
     // "in 7 hours 20 minutes" under the time for a few seconds.
     void flashHint(const std::string& text);
 
-    dot::ui::SizeF sizeHint() const override { return {0, Height}; }
+    orbital::ui::SizeF sizeHint() const override { return {0, Height}; }
     bool acceptsPointer() const override { return true; }
     bool acceptsFocus() const override { return true; }
 
@@ -56,11 +56,11 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
-    void pointerPress(const dot::ui::PointerEvent& event) override;
-    void pointerRelease(const dot::ui::PointerEvent& event) override;
-    bool keyPress(const dot::ui::KeyEvent& event) override;
-    void focusIn(dot::ui::FocusReason reason) override;
+    void paint(orbital::ui::Painter& painter) override;
+    void pointerPress(const orbital::ui::PointerEvent& event) override;
+    void pointerRelease(const orbital::ui::PointerEvent& event) override;
+    bool keyPress(const orbital::ui::KeyEvent& event) override;
+    void focusIn(orbital::ui::FocusReason reason) override;
     void focusOut() override;
     void hoverChanged() override;
 
@@ -70,16 +70,16 @@ private:
     std::string m_id;
     bool m_active = false;
     bool m_pressed = false;
-    dot::ui::Label* m_time;
-    dot::ui::Label* m_half;
-    dot::ui::Label* m_detail;
-    dot::ui::Label* m_hint;
-    dot::ui::Switch* m_switch;
+    orbital::ui::Label* m_time;
+    orbital::ui::Label* m_half;
+    orbital::ui::Label* m_detail;
+    orbital::ui::Label* m_hint;
+    orbital::ui::Switch* m_switch;
     // 1 on, 0 off.
     std::unique_ptr<Spring> m_light;
     // 0 the detail line, 1 the hint.
     std::unique_ptr<Spring> m_hintMix;
-    dot::base::Timer m_hintTimer;
+    orbital::base::Timer m_hintTimer;
 };
 
 } // namespace clockapp

@@ -13,7 +13,7 @@
 #include "world/sky.h"
 #include "world/zonetime.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
@@ -26,7 +26,7 @@ class RemoveButton;
 // time in figures. The card's top glows faintly in the colour of its sky.
 // In edit mode a remove button sits in its top left corner, concentric with
 // it.
-class CityCard : public dot::ui::View
+class CityCard : public orbital::ui::View
 {
 public:
     static constexpr double kRadius = 18;
@@ -61,22 +61,22 @@ public:
     bool removing = false;
 
     std::function<void()> onRemove;
-    std::function<bool(const dot::ui::KeyEvent& event)> onKey;
+    std::function<bool(const orbital::ui::KeyEvent& event)> onKey;
 
     std::string captionText() const;
     std::string timeText() const;
     ClockFace* face() const { return m_face; }
-    dot::ui::RectF removeButtonRect() const;
+    orbital::ui::RectF removeButtonRect() const;
     RemoveButton* removeButton() const { return m_remove; }
 
-    dot::ui::RectF visualRect() const override;
+    orbital::ui::RectF visualRect() const override;
     bool acceptsFocus() const override { return true; }
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
-    bool keyPress(const dot::ui::KeyEvent& event) override;
-    void focusIn(dot::ui::FocusReason reason) override;
+    void paint(orbital::ui::Painter& painter) override;
+    bool keyPress(const orbital::ui::KeyEvent& event) override;
+    void focusIn(orbital::ui::FocusReason reason) override;
     void focusOut() override;
 
 private:
@@ -86,11 +86,11 @@ private:
     City m_city;
     uint32_t m_seed;
     ClockFace* m_face;
-    dot::ui::Label* m_name;
-    dot::ui::Label* m_caption;
-    dot::ui::Label* m_previousCaption;
-    dot::ui::Label* m_time;
-    dot::ui::Label* m_period;
+    orbital::ui::Label* m_name;
+    orbital::ui::Label* m_caption;
+    orbital::ui::Label* m_previousCaption;
+    orbital::ui::Label* m_time;
+    orbital::ui::Label* m_period;
     SpringState m_captionFade;
     Sky m_sky;
     ZoneTime m_there;

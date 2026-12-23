@@ -9,8 +9,8 @@
 #include <string>
 #include <vector>
 
-using namespace dot::ui;
-using dot::i18n::tr;
+using namespace orbital::ui;
+using orbital::i18n::tr;
 
 namespace clockapp {
 

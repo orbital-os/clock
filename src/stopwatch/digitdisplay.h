@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::ui {
+namespace orbital::ui {
 class Label;
 }
 
@@ -20,16 +20,16 @@ namespace clockapp {
 // the line centred in the view. A cell whose character changes rolls the new
 // one up into place, unless it is one of the last `steadyCells` (hundredths
 // change too fast to roll) or the view is not on screen.
-class DigitDisplay : public dot::ui::View
+class DigitDisplay : public orbital::ui::View
 {
 public:
-    DigitDisplay(dot::ui::Window* window, double fontSize, int weight);
+    DigitDisplay(orbital::ui::Window* window, double fontSize, int weight);
     ~DigitDisplay() override;
 
     void setText(const std::string& text);
     const std::string& text() const { return m_text; }
     void setSteadyCells(size_t count) { m_steadyCells = count; }
-    void setColor(dot::ui::Color color);
+    void setColor(orbital::ui::Color color);
     // No roll for the next change, as when the page shows again.
     void skipRoll() { m_skipRoll = true; }
 
@@ -39,7 +39,7 @@ public:
     // A tight box around the capitals' height, centred on the line.
     double lineHeight() const;
 
-    dot::ui::SizeF sizeHint() const override;
+    orbital::ui::SizeF sizeHint() const override;
 
 protected:
     void layout() override;
@@ -48,28 +48,28 @@ private:
     struct Cell
     {
         char character = 0;
-        dot::ui::Label* current = nullptr;
-        dot::ui::Label* outgoing = nullptr;
+        orbital::ui::Label* current = nullptr;
+        orbital::ui::Label* outgoing = nullptr;
         std::unique_ptr<Glide> roll;
     };
 
-    dot::ui::Label* makeLabel(char character);
+    orbital::ui::Label* makeLabel(char character);
     double advance(char character) const;
     void placeCell(size_t index);
 
-    dot::ui::Window* m_window;
+    orbital::ui::Window* m_window;
     // The line's box, which the cells roll inside.
-    dot::ui::View* m_line = nullptr;
+    orbital::ui::View* m_line = nullptr;
     double m_fontSize;
     int m_weight;
     std::string m_text;
     size_t m_steadyCells = 0;
     bool m_skipRoll = true;
-    dot::ui::Color m_color;
+    orbital::ui::Color m_color;
     bool m_hasColor = false;
     std::vector<Cell> m_cells;
     // One label per character measured, kept hidden.
-    mutable std::vector<std::pair<char, dot::ui::Label*>> m_measures;
+    mutable std::vector<std::pair<char, orbital::ui::Label*>> m_measures;
 };
 
 } // namespace clockapp

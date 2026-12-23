@@ -17,7 +17,7 @@
 #include <cstdlib>
 #include <cstring>
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace clockapp {
 

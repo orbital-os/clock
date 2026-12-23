@@ -32,24 +32,24 @@ inline double points(double size)
     return size * 4 / 3;
 }
 
-inline dot::ui::Color withAlpha(dot::ui::Color color, double alpha)
+inline orbital::ui::Color withAlpha(orbital::ui::Color color, double alpha)
 {
     return color.withAlpha(alpha * color.a / 255.0);
 }
 
-dot::ui::Color text();
-dot::ui::Color secondaryText();
-dot::ui::Color separator();
+orbital::ui::Color text();
+orbital::ui::Color secondaryText();
+orbital::ui::Color separator();
 // The page under the header and the cards on it.
-dot::ui::Color page();
-dot::ui::Color card();
+orbital::ui::Color page();
+orbital::ui::Color card();
 // The track a control on the page or header gets.
-dot::ui::Color controlTint();
-dot::ui::Color accent();
+orbital::ui::Color controlTint();
+orbital::ui::Color accent();
 // Start buttons and running states.
-dot::ui::Color green();
+orbital::ui::Color green();
 // Stop, cancel and delete.
-dot::ui::Color red();
+orbital::ui::Color red();
 
 // On the device pixel grid of the scale.
 inline double snap(double value, double scale)

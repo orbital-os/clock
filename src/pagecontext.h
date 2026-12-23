@@ -14,11 +14,11 @@
 #include <string>
 #include <vector>
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 }
 
-namespace dot::ui {
+namespace orbital::ui {
 class Window;
 }
 
@@ -41,7 +41,7 @@ public:
         std::string data;
     };
 
-    PageContext(dot::ui::Window& window, Paths paths, dot::base::dbus::Connection* bus = nullptr);
+    PageContext(orbital::ui::Window& window, Paths paths, orbital::base::dbus::Connection* bus = nullptr);
     ~PageContext();
 
     PageContext(const PageContext&) = delete;
@@ -51,15 +51,15 @@ public:
     static Paths defaultPaths();
 
     // The window, for dialogs (ui::DialogWindow over it) and menus.
-    dot::ui::Window& window() const { return m_window; }
+    orbital::ui::Window& window() const { return m_window; }
     const Paths& paths() const { return m_paths; }
     // Null without a session bus, as in some tests.
-    dot::base::dbus::Connection* bus() const { return m_bus; }
+    orbital::base::dbus::Connection* bus() const { return m_bus; }
 
     // clock.conf, read once and shared by the window and every page: a page
     // keeps to its own group ("WorldClock/Cities", "Stopwatch/..."). Write a
     // change out with saveSettings().
-    dot::base::Settings& settings() { return *m_settings; }
+    orbital::base::Settings& settings() { return *m_settings; }
     void saveSettings();
 
     // The wall clock, which tests replace.
@@ -68,7 +68,7 @@ public:
 
     // Once a second, just after the wall clock's second changes, and when a
     // test sets the clock: what shows the time of day redraws on it.
-    dot::base::Signal<> tick;
+    orbital::base::Signal<> tick;
     void emitTick();
 
     // The page's header buttons, its New row or its Edit rows changed.
@@ -86,12 +86,12 @@ public:
 private:
     void scheduleTick();
 
-    dot::ui::Window& m_window;
+    orbital::ui::Window& m_window;
     Paths m_paths;
-    dot::base::dbus::Connection* m_bus;
-    std::unique_ptr<dot::base::Settings> m_settings;
+    orbital::base::dbus::Connection* m_bus;
+    std::unique_ptr<orbital::base::Settings> m_settings;
     Clock m_clock;
-    dot::base::Timer m_tickTimer;
+    orbital::base::Timer m_tickTimer;
     struct Shortcut
     {
         int id;

@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::base::dbus {
+namespace orbital::base::dbus {
 class Connection;
 class Object;
 }
@@ -31,19 +31,19 @@ public:
     App& operator=(const App&) = delete;
 
     // The single instance's object, before its name is asked for.
-    void publish(dot::base::dbus::Connection* bus);
+    void publish(orbital::base::dbus::Connection* bus);
     // The dock's object, once the name is ours.
-    void publishInstance(dot::base::dbus::Connection* bus);
+    void publishInstance(orbital::base::dbus::Connection* bus);
 
     // Another launch asked for the window; Clock opens no files.
-    dot::base::Signal<const std::string&> activateRequested;
-    dot::base::Signal<> quitRequested;
+    orbital::base::Signal<const std::string&> activateRequested;
+    orbital::base::Signal<> quitRequested;
     // The alarm service's Repeat on a finished timer's notification.
-    dot::base::Signal<const std::string&> repeatTimerRequested;
+    orbital::base::Signal<const std::string&> repeatTimerRequested;
 
 private:
-    std::unique_ptr<dot::base::dbus::Object> m_object;
-    std::unique_ptr<dot::base::dbus::Object> m_instance;
+    std::unique_ptr<orbital::base::dbus::Object> m_object;
+    std::unique_ptr<orbital::base::dbus::Object> m_instance;
 };
 
 } // namespace clockapp

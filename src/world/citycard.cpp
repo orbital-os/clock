@@ -15,8 +15,8 @@
 #include "world/clockface.h"
 #include "world/palette.h"
 
-using namespace dot;
-using namespace dot::ui;
+using namespace orbital;
+using namespace orbital::ui;
 
 namespace clockapp::world {
 

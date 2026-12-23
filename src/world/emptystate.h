@@ -7,7 +7,7 @@
 
 #include "ui/view.h"
 
-namespace dot::ui {
+namespace orbital::ui {
 class DialogButton;
 class Label;
 }
@@ -16,7 +16,7 @@ namespace clockapp::world {
 
 // No cities: a drawn globe, its meridians turning slowly once when the state
 // appears, over a line of text and the Add City button.
-class EmptyState : public dot::ui::View
+class EmptyState : public orbital::ui::View
 {
 public:
     EmptyState();
@@ -29,14 +29,14 @@ public:
 
 protected:
     void layout() override;
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
-    dot::ui::RectF globeRect() const;
+    orbital::ui::RectF globeRect() const;
 
-    dot::ui::Label* m_title;
-    dot::ui::Label* m_text;
-    dot::ui::DialogButton* m_add;
+    orbital::ui::Label* m_title;
+    orbital::ui::Label* m_text;
+    orbital::ui::DialogButton* m_add;
     double m_progress = 1;
 };
 

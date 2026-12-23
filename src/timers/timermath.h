@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::base {
+namespace orbital::base {
 class Settings;
 }
 
@@ -59,7 +59,7 @@ void remember(std::vector<Recent>& recents, const Recent& recent);
 void forget(std::vector<Recent>& recents, size_t index);
 
 // "Timers/Recent", one "duration|sound|label" entry each.
-std::vector<Recent> loadRecents(const dot::base::Settings& settings);
-void saveRecents(dot::base::Settings& settings, const std::vector<Recent>& recents);
+std::vector<Recent> loadRecents(const orbital::base::Settings& settings);
+void saveRecents(orbital::base::Settings& settings, const std::vector<Recent>& recents);
 
 } // namespace clockapp::timermath

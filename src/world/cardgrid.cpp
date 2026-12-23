@@ -10,7 +10,7 @@
 #include "ui/window.h"
 #include "world/citycard.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 namespace clockapp::world {
 

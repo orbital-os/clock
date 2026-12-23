@@ -14,12 +14,12 @@ namespace clockapp {
 // A timer's ring: a faint track, and over it the time left as an arc from
 // twelve that drains clockwise, lit at its leading end. It fills in when the
 // timer starts, dims while paused, and blooms in rings when the time is up.
-class TimerRing : public dot::ui::View
+class TimerRing : public orbital::ui::View
 {
 public:
     static constexpr double StrokeWidth = 7;
 
-    explicit TimerRing(dot::ui::Window* window);
+    explicit TimerRing(orbital::ui::Window* window);
     ~TimerRing() override;
 
     void setFraction(double fraction);
@@ -33,10 +33,10 @@ public:
     double radius() const;
 
     // The bloom and the light reach out past the ring.
-    dot::ui::RectF visualRect() const override;
+    orbital::ui::RectF visualRect() const override;
 
 protected:
-    void paint(dot::ui::Painter& painter) override;
+    void paint(orbital::ui::Painter& painter) override;
 
 private:
     double m_fraction = 1;

@@ -5,7 +5,7 @@
 
 #include "ui/theme.h"
 
-using namespace dot::ui;
+using namespace orbital::ui;
 
 // The desktop in light mode with an orange accent and larger text.
 static Theme lightDesktop()

@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace dot::base {
+namespace orbital::base {
 class Settings;
 }
 
@@ -71,8 +71,8 @@ public:
 
     // The "Stopwatch/..." keys of the file; load() moves a start made before
     // a reboot onto this boot's clock by the wall clock.
-    void save(dot::base::Settings& settings) const;
-    void load(const dot::base::Settings& settings, const Reading& now);
+    void save(orbital::base::Settings& settings) const;
+    void load(const orbital::base::Settings& settings, const Reading& now);
 
 private:
     // Time counted before the current run.

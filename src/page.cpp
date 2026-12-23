@@ -5,7 +5,7 @@
 
 #include "base/i18n.h"
 
-using dot::i18n::tr;
+using orbital::i18n::tr;
 
 namespace clockapp {
 
