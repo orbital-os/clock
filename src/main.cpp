@@ -27,8 +27,8 @@ int main(int argc, char** argv)
     parser.process(argc, argv);
 
     ui::Application app(argc, argv);
-    app.setApplicationId("dot-clock");
-    i18n::setDomain("dot-clock");
+    app.setApplicationId("orbital-clock");
+    i18n::setDomain("orbital-clock");
     auto dark = clockapp::pinDarkAppearance();
     for (const auto& [name, svg] : embeddedIcons())
         ui::Icon::registerGlyph(std::string(name), std::string(svg));

@@ -3,7 +3,7 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-project(dot-clock VERSION 1.0 LANGUAGES CXX)
+project(orbital-clock VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -74,9 +74,9 @@ install(TARGETS ${PROJECT_NAME} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 configure_file(org.orbital.Clock.service.in ${CMAKE_CURRENT_BINARY_DIR}/org.orbital.Clock.service @ONLY)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.orbital.Clock.service DESTINATION ${CMAKE_INSTALL_DATADIR}/dbus-1/services)
 
-dot_add_translations(dot-clock SOURCES src
-    DESKTOP_FILES dot-clock.desktop src/service/dot-clock-alarms.desktop)
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/dot-clock.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+dot_add_translations(orbital-clock SOURCES src
+    DESKTOP_FILES orbital-clock.desktop src/service/orbital-clock-alarms.desktop)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/orbital-clock.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)

@@ -50,15 +50,15 @@ public:
     BuiltCatalogs()
     {
         for (const char* language : kLanguages) {
-            const std::filesystem::path built = std::filesystem::path(CLOCK_CATALOGS) / language / "dot-clock.mo";
+            const std::filesystem::path built = std::filesystem::path(CLOCK_CATALOGS) / language / "orbital-clock.mo";
             if (!std::filesystem::exists(built))
                 continue;
             const std::filesystem::path folder = std::filesystem::path(m_dir.path()) / language / "LC_MESSAGES";
             std::filesystem::create_directories(folder);
-            std::filesystem::create_symlink(built, folder / "dot-clock.mo");
+            std::filesystem::create_symlink(built, folder / "orbital-clock.mo");
         }
-        i18n::setDomain("dot-clock");
-        bindtextdomain("dot-clock", m_dir.path().c_str());
+        i18n::setDomain("orbital-clock");
+        bindtextdomain("orbital-clock", m_dir.path().c_str());
     }
 
 private:

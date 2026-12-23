@@ -63,7 +63,7 @@ struct ClockData
 
 namespace clockstore {
 
-// ~/.local/share/dot/clock/alarms.json
+// ~/.local/share/orbital/clock/alarms.json
 std::string defaultPath();
 // alarms.json in the folder.
 std::string pathIn(const std::string& folder);
@@ -81,7 +81,7 @@ void ensureAlarmService(orbital::base::dbus::Connection* bus);
 
 } // namespace clockstore
 
-// The alarms and running timers. Only dot-clock writes the file, by
+// The alarms and running timers. Only orbital-clock writes the file, by
 // replacing it whole; the alarm service only reads it and follows changes.
 class ClockStore
 {

@@ -16,11 +16,11 @@
 
 namespace dbus = orbital::base::dbus;
 
-// dot-clock-alarms [data folder]: the folder is for tests and trial runs.
+// orbital-clock-alarms [data folder]: the folder is for tests and trial runs.
 int main(int argc, char** argv)
 {
     orbital::base::Locale::setProcessLocale();
-    orbital::i18n::setDomain("dot-clock");
+    orbital::i18n::setDomain("orbital-clock");
     orbital::base::EventLoop loop;
     dbus::Connection* bus = dbus::Connection::session(&loop);
     if (!bus || !bus->requestName("org.orbital.ClockAlarms"))

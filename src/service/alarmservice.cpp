@@ -260,7 +260,7 @@ void AlarmService::notify(Ring& ring)
     const dbus::VariantMap hints{
         {"urgency", dbus::Variant(uint8_t(2))},
         {"category", dbus::Variant(std::string(ring.kind == Ring::Kind::Alarm ? "alarm" : "timer"))},
-        {"desktop-entry", dbus::Variant(std::string("dot-clock"))},
+        {"desktop-entry", dbus::Variant(std::string("orbital-clock"))},
     };
 
     // The reply brings the id that the actions arrive with.
@@ -277,7 +277,7 @@ void AlarmService::notify(Ring& ring)
             it->notification = id;
         else if (id != 0)
             closeNotification(id);
-    }, std::string("Clock"), replaces, std::string("dot-clock"), summary, escaped(body), actions, hints,
+    }, std::string("Clock"), replaces, std::string("orbital-clock"), summary, escaped(body), actions, hints,
        int32_t(0));
     m_pending.push_back({std::move(call), done});
 }

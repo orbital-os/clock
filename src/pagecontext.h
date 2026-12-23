@@ -47,7 +47,7 @@ public:
     PageContext(const PageContext&) = delete;
     PageContext& operator=(const PageContext&) = delete;
 
-    // ~/.config/dot/clock.conf and ~/.local/share/dot/clock.
+    // ~/.config/orbital/clock.conf and ~/.local/share/orbital/clock.
     static Paths defaultPaths();
 
     // The window, for dialogs (ui::DialogWindow over it) and menus.

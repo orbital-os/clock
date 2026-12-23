@@ -1,3 +1,3 @@
 [D-BUS Service]
 Name=org.orbital.ClockAlarms
-Exec=@CMAKE_INSTALL_FULL_BINDIR@/dot-clock-alarms
+Exec=@CMAKE_INSTALL_FULL_BINDIR@/orbital-clock-alarms

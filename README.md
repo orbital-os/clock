@@ -8,7 +8,7 @@ with the window closed and are back where they were after a restart.
 
 ## Dependencies
 
-Clock uses dot-toolkit; GoogleTest for the tests.
+Clock uses orbital-toolkit; GoogleTest for the tests.
 
 ```sh
 sudo apt install cmake libgtest-dev

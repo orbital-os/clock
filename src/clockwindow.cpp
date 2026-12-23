@@ -289,7 +289,7 @@ void ClockWindow::openAbout()
         m_about = std::make_unique<AboutDialog>(m_window.get());
         m_about->setName(tr("Clock"));
         m_about->setDescription(tr("The time around the world, alarms, a stopwatch and timers."));
-        m_about->setIconSource("dot-clock");
+        m_about->setIconSource("orbital-clock");
     }
     m_about->show();
 }

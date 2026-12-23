@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Clock Alarms
+Exec=orbital-clock-alarms
+TryExec=orbital-clock-alarms
+NoDisplay=true
+OnlyShowIn=Orbital;

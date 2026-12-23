@@ -1,7 +1,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: dot-clock\n"
+"Project-Id-Version: orbital-clock\n"
 "Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-23 23:17+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Dawn"
 msgstr ""
 
-#: src/clockwindow.cpp dot-clock.desktop
+#: src/clockwindow.cpp orbital-clock.desktop
 msgid "Clock"
 msgstr ""
 
@@ -446,14 +446,14 @@ msgstr ""
 msgid "{day}, {offset}"
 msgstr ""
 
-#: dot-clock.desktop
+#: orbital-clock.desktop
 msgid "World clocks, alarms, a stopwatch and timers"
 msgstr ""
 
-#: dot-clock.desktop
+#: orbital-clock.desktop
 msgid "Clock;Time;Alarm;Timer;Stopwatch;World;Time Zone;"
 msgstr ""
 
-#: src/service/dot-clock-alarms.desktop
+#: src/service/orbital-clock-alarms.desktop
 msgid "Clock Alarms"
 msgstr ""
